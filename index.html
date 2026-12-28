@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7ee" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23f2a74e' stroke='%23172d2a' stroke-width='3'/%3E%3Cpath d='M4 20h32' stroke='%23172d2a' stroke-width='5'/%3E%3Cpath d='M5 22a15 15 0 0 0 30 0' fill='%23fffdf4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fffdf4' stroke='%23172d2a' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Poké Pairs — Memory Match</title>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Poké Pairs home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>POKÉ<span class="brand-light">PAIRS</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="edition-tag"><span class="live-dot"></span> KANTO EDITION</span>
+        <button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Toggle sound"><span id="soundIcon">♪</span></button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MEMORY, A LOT OF MAGIC</p>
+        <h1 id="page-title">Gotta match<br /><em>’em all.</em></h1>
+        <p class="intro-text">Flip two cards, find your Pokémon pair, and<br class="desktop-break" /> become the champion of the Pokédex.</p>
+      </div>
+      <div class="mascot-scene" aria-hidden="true">
+        <div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div>
+        <div class="sun-disc"></div><div class="mascot-pokeball"><span></span></div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        <span class="scene-label">TRAINER<br />READY?</span>
+      </div>
+    </section>
+
+    <section class="game-panel" aria-label="Memory match game">
+      <div class="game-toolbar">
+        <div class="mode-switch" role="group" aria-label="Game mode">
+          <button class="mode-button active" data-mode="duo" aria-pressed="true"><span class="mode-icon">♟</span> 2 PLAYERS</button>
+          <button class="mode-button" data-mode="solo" aria-pressed="false"><span class="mode-icon">◉</span> SOLO</button>
+        </div>
+        <div class="difficulty-wrap">
+          <label for="difficulty">DECK SIZE</label>
+          <select id="difficulty" aria-label="Deck size">
+            <option value="6">12 cards</option>
+            <option value="8" selected>16 cards</option>
+            <option value="12">24 cards</option>
+          </select>
+        </div>
+        <button class="new-game-button" id="newGame"><span class="refresh-icon">↻</span> NEW GAME</button>
+      </div>
+
+      <div class="scoreboard" id="scoreboard">
+        <article class="player-card is-active" id="playerOne">
+          <div class="player-avatar avatar-one">P<span>1</span></div>
+          <div class="player-info"><span class="player-name" id="nameOne">ASH</span><span class="player-caption" id="captionOne">YOUR TURN</span></div>
+          <div class="score-number" id="scoreOne">0</div>
+          <span class="score-unit">MATCHES</span>
+        </article>
+        <div class="score-divider"><span>VS</span></div>
+        <article class="player-card" id="playerTwo">
+          <div class="player-avatar avatar-two">M<span>2</span></div>
+          <div class="player-info"><span class="player-name" id="nameTwo">MISTY</span><span class="player-caption" id="captionTwo">ON DECK</span></div>
+          <div class="score-number" id="scoreTwo">0</div>
+          <span class="score-unit">MATCHES</span>
+        </article>
+      </div>
+
+      <div class="status-row">
+        <div class="turn-status"><span class="turn-indicator"></span><span id="statusText" aria-live="polite">ASH’S TURN — PICK TWO CARDS</span></div>
+        <div class="progress-wrap"><span id="progressText">0 / 8 PAIRS FOUND</span><div class="progress-track"><span id="progressBar"></span></div></div>
+      </div>
+
+      <div class="board" id="board" aria-label="Pokémon cards"></div>
+      <div class="game-footer"><span><kbd>TIP</kbd> Remember their spots — your next match could be hiding anywhere.</span><span class="footer-mark">✦ &nbsp; TRAINER’S CLUB</span></div>
+    </section>
+
+    <footer class="page-footer"><span>© POKÉ PAIRS CLUB</span><span>MADE FOR CURIOUS TRAINERS <b>♥</b></span><span>01 — 09</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="result-ball"><span></span></div>
+      <p class="eyebrow">A CHAMPION EMERGES</p>
+      <h2 id="resultTitle">Wonderful work!</h2>
+      <p id="resultCopy">You found every Pokémon pair.</p>
+      <button class="new-game-button modal-replay" id="playAgain">PLAY AGAIN <span>↻</span></button>
+    </section>
+  </div>
+</body>
+</html>
