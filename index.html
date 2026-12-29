@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Poké Claw</title>
+  <style>
+    :root { --ink:#162347; --yellow:#ffdd55; --pink:#ff7f91; --cyan:#61d8df; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; }
+    body { font-family:"Trebuchet MS",Arial,sans-serif; background:#5ed0e6; color:var(--ink); touch-action:none; }
+    #app { position:relative; width:100%; height:100%; min-height:560px; overflow:hidden; background:linear-gradient(#6dd9eb 0 62%,#f2b86d 62% 100%); }
+    .cloud { position:absolute; background:white; border-radius:40px; opacity:.8; height:24px; width:76px; }
+    .cloud:before,.cloud:after { content:""; position:absolute; background:white; border-radius:50%; }
+    .cloud:before { width:34px;height:34px;left:12px;bottom:5px }.cloud:after{width:44px;height:44px;right:7px;bottom:-1px}
+    .c1{left:7%;top:7%}.c2{right:9%;top:13%;transform:scale(.75)}
+    .building { position:absolute; bottom:38%; width:180px; height:76px; background:#f7d76c; border:8px solid #4e69a5; border-bottom:0; border-radius:9px 9px 0 0; opacity:.5 }
+    .building:before { content:""; position:absolute; width:25px;height:20px; background:#72a7b8; left:18px;top:20px;box-shadow:58px 0 #72a7b8,116px 0 #72a7b8 }
+    .building.l{left:-30px}.building.r{right:-30px}
+
+    .machine { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(78vw,720px); height:min(82vh,660px); max-height:660px; }
+    .marquee { position:absolute; z-index:20; left:50%; top:-22px; transform:translateX(-50%) rotate(-1deg); width:84%; height:74px; border-radius:30px 30px 12px 12px; background:#e95870; border:8px solid #a92d55; box-shadow:0 8px 0 #742142, inset 0 4px 0 #ff9aaa; display:flex; align-items:center; justify-content:center; }
+    .marquee:before { content:"★  POKÉ CLAW  ★"; color:#fff5b0; font-size:clamp(24px,4vw,44px); font-weight:1000; letter-spacing:3px; text-shadow:3px 3px 0 #a92d55,-1px -1px 0 #fff; }
+    .cabinet { position:absolute; left:50%; top:36px; transform:translateX(-50%); width:92%; height:82%; background:linear-gradient(135deg,#f74f70,#df3b62); border:10px solid #992c50; border-radius:24px 24px 12px 12px; box-shadow:0 16px 0 #742142,0 24px 30px #7a4860; }
+    .glass { position:absolute; left:3.5%; right:3.5%; top:7%; height:64%; background:linear-gradient(135deg,rgba(218,250,255,.78),rgba(125,206,229,.38)); border:7px solid #9dcaD2; border-radius:14px; overflow:hidden; box-shadow:inset 0 0 30px rgba(255,255,255,.75); }
+    .glass:after { content:"";position:absolute;left:-20%;top:-30%;width:32%;height:160%;background:rgba(255,255,255,.22);transform:rotate(25deg); }
+    .rail { position:absolute; left:0;right:0;top:-2px;height:28px;background:linear-gradient(#fff,#aee7ef);border-bottom:4px solid #78aeb7;z-index:5 }
+    .rail:after { content:""; position:absolute;left:0;right:0;bottom:-12px;height:8px;background:rgba(81,139,151,.35) }
+    #claw { position:absolute; z-index:12; left:50%; top:22px; width:60px; height:90px; transform:translateX(-50%); transition:filter .15s; }
+    .claw-cable { position:absolute; left:50%; top:-22px; width:8px; height:55px; transform:translateX(-50%); background:linear-gradient(90deg,#6680a1,#d8e8f1,#6680a1); border:2px solid #596c8b }
+    .claw-head { position:absolute; left:50%; top:29px; width:58px;height:38px; transform:translateX(-50%); background:#f6c94c;border:5px solid #657a9d;border-radius:8px;box-shadow:0 4px 0 #c49332 }
+    .claw-finger { position:absolute;top:57px;width:20px;height:34px;border:7px solid #657a9d;border-top:0;border-radius:0 0 15px 15px;transform-origin:top center }
+    .claw-finger.left{left:10px;transform:rotate(18deg)}.claw-finger.right{right:10px;transform:rotate(-18deg)}
+    #claw.open .claw-finger.left{transform:rotate(55deg)}#claw.open .claw-finger.right{transform:rotate(-55deg)}
+    #claw.closed .claw-finger.left{transform:rotate(-10deg)}#claw.closed .claw-finger.right{transform:rotate(10deg)}
+
+    #floor { position:absolute; z-index:2; left:0;right:0;bottom:0;height:34%;background:linear-gradient(#caa67d,#a77d55);border-top:6px solid #719da2 }
+    .toy { position:absolute; z-index:6; width:84px; height:92px; border:4px solid #5b4e78; border-radius:45% 45% 38% 38%; box-shadow:0 7px 0 rgba(93,67,73,.35),inset 0 -10px 0 rgba(0,0,0,.08); transition:left .2s,top .2s,transform .25s; }
+    .toy .ear { position:absolute;width:20px;height:25px;top:-14px;background:inherit;border:4px solid #5b4e78;transform:rotate(35deg);border-radius:80% 20% 60% 20% }.toy .ear.r{right:5px;transform:rotate(-35deg)}.toy .ear.l{left:5px}
+    .toy .eye{position:absolute;top:29px;width:14px;height:17px;background:#24294a;border-radius:50%;box-shadow:inset 3px 2px #fff}.toy .eye.l{left:18px}.toy .eye.r{right:18px}
+    .toy .cheek{position:absolute;top:45px;width:13px;height:12px;background:#e94e62;border-radius:50%;opacity:.85}.toy .cheek.l{left:-1px}.toy .cheek.r{right:-1px}
+    .toy .mouth{position:absolute;left:50%;top:53px;width:18px;height:8px;transform:translateX(-50%);border-bottom:3px solid #5b4e78;border-radius:50%}
+    .toy.pikachu{background:#f6cf45}.toy.pikachu:before{content:"";position:absolute;left:-8px;bottom:-5px;width:20px;height:25px;background:#9b5935;border-radius:50%;transform:rotate(-20deg)}
+    .toy.pikachu:after{content:"";position:absolute;right:-8px;bottom:-5px;width:20px;height:25px;background:#9b5935;border-radius:50%;transform:rotate(20deg)}
+    .toy.eevee{background:#b88652}.toy.eevee .ear{width:25px;height:42px;border-radius:70% 70% 20% 20%;top:-28px}.toy.eevee:before{content:"";position:absolute;left:50%;top:-20px;width:26px;height:26px;background:#8a5638;transform:translateX(-50%) rotate(45deg);border-radius:3px 80% 3px 80%}
+    .toy.meow{background:#d5b6cf}.toy.meow .ear{width:28px;height:29px}.toy.meow:after{content:"";position:absolute;left:50%;bottom:-14px;width:28px;height:29px;background:#b4a3cb;border:4px solid #5b4e78;border-radius:50%;transform:translateX(-50%)}
+    .toy.bulb{background:#79b86a}.toy.bulb:before{content:"";position:absolute;left:50%;top:-24px;width:38px;height:32px;background:#53a85a;border:4px solid #5b4e78;border-radius:100% 10% 100% 10%;transform:translateX(-50%) rotate(-20deg)}
+
+    .control-panel { position:absolute;z-index:20;left:50%;bottom:-1%;transform:translateX(-50%);width:72%;height:24%;background:linear-gradient(135deg,#eee5aa,#e1ce7e);border:8px solid #992c50;border-radius:16px 16px 5px 5px;box-shadow:0 8px 0 #742142,inset 0 5px #fff6c9; }
+    .joystick { position:absolute;left:8%;top:18%;width:88px;height:88px;border:7px solid #7c6b70;border-radius:50%;background:radial-gradient(circle,#8ebcca 0 15%,#466d82 17% 38%,#e5edf0 40% 58%,#8299a1 60%)}
+    .stick { position:absolute;left:50%;top:50%;width:42px;height:42px;border-radius:50%;transform:translate(-50%,-50%);background:#3f6a86;border:5px solid #2e4d61;box-shadow:0 5px 0 #223d50 }.stick:after{content:"";position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;left:12px;top:8px}
+    .drop-btn { position:absolute; right:8%; top:20%; width:94px;height:94px;border-radius:50%;border:8px solid #7e3150;background:linear-gradient(145deg,#ff8c9c,#ce3d5d);box-shadow:0 10px 0 #842c49; color:white;font-size:18px;font-weight:1000;text-shadow:1px 2px #9a2d4b;cursor:pointer }.drop-btn:active{transform:translateY(7px);box-shadow:0 3px 0 #842c49}.drop-btn:disabled{filter:grayscale(.6);opacity:.7}
+    .label { position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);background:#fff3a6;border:4px solid #992c50;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:bold;color:#6d3450;white-space:nowrap }
+
+    #hud { position:absolute;z-index:30;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;pointer-events:none }
+    .hud-box { background:#fff4ad;border:4px solid #5d668e;border-radius:12px;padding:7px 12px;font-weight:1000;box-shadow:0 4px 0 #9b8860 }.hud-box span{color:#dc4e67}
+    #message { position:absolute;z-index:40;left:50%;top:43%;transform:translate(-50%,-50%) scale(.8);background:#fff8cf;border:6px solid #5d668e;border-radius:18px;padding:12px 18px;font-size:clamp(18px,3vw,28px);font-weight:1000;text-align:center;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 7px 0 #9b8860}.show{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
+    #prize { position:absolute;z-index:45;left:50%;bottom:8%;transform:translateX(-50%);width:110px;height:110px;border-radius:20px;background:#fff7dc;border:6px solid #a93c66;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px #714953}.prize-emoji{font-size:64px;filter:drop-shadow(0 5px 2px #967)}
+
+    @media(max-height:650px){.machine{height:88vh}.marquee{height:60px}.toy{width:70px;height:78px}.control-panel{height:22%}.joystick{width:72px;height:72px}.drop-btn{width:78px;height:78px}.hud-box{padding:5px 8px}}
+    @media(max-width:520px){.machine{width:96vw;height:82vh}.cabinet{width:96%;}.marquee{width:94%;}.control-panel{width:82%;}.joystick{left:6%;}.drop-btn{right:6%;}.hud-box{font-size:13px}.building{display:none}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="building l"></div><div class="building r"></div>
+  <div id="hud"><div class="hud-box">CREDITS <span id="credits">5</span></div><div class="hud-box">CAUGHT <span id="caught">0</span></div></div>
+  <div class="machine">
+    <div class="marquee"></div>
+    <div class="cabinet">
+      <div class="glass">
+        <div class="rail"></div>
+        <div id="floor"></div>
+        <div id="claw" class="open"><div class="claw-cable"></div><div class="claw-head"></div><div class="claw-finger left"></div><div class="claw-finger right"></div></div>
+        <div id="toyLayer"></div>
+      </div>
+      <div class="control-panel">
+        <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+        <button class="drop-btn" id="dropBtn">DROP!</button>
+        <div class="label">← move &nbsp; • &nbsp; drop →</div>
+      </div>
+    </div>
+  </div>
+  <div id="message"></div><div id="prize"><div class="prize-emoji" id="prizeEmoji"></div></div>
+</div>
+<script>
+const toyLayer=document.getElementById('toyLayer'),claw=document.getElementById('claw'),floor=document.getElementById('floor');
+let credits=5,caught=0,playing=false,x=50,stickX=0,toyCars=[],holding=null;
+const types=[['pikachu','⚡'],['eevee','✦'],['meow','♣'],['bulb','❀']];
+function makeToy(i){
+  const [type]=types[i%types.length], el=document.createElement('div'); el.className='toy '+type;
+  el.innerHTML='<i class="ear l"></i><i class="ear r"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i>';
+  const left=10+(i*23)%78, top=72+(i%3)*5; el.style.left=left+'%';el.style.top=top+'%';el.dataset.type=type;el.dataset.x=left;
+  toyLayer.appendChild(el);toyCars.push(el);
+}
+for(let i=0;i<9;i++) makeToy(i);
+function setX(v){x=Math.max(8,Math.min(92,v));claw.style.left=x+'%'}
+function showMessage(text){const m=document.getElementById('message');m.textContent=text;m.classList.add('show');setTimeout(()=>m.classList.remove('show'),1400)}
+function updateHUD(){document.getElementById('credits').textContent=credits;document.getElementById('caught').textContent=caught}
+
+const keys={};addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '||e.key==='Enter')drop()});addEventListener('keyup',e=>keys[e.key]=false);
+setInterval(()=>{if(playing)return;if(keys.ArrowLeft||keys.a)setX(x-1);if(keys.ArrowRight||keys.d)setX(x+1)},20);
+
+const joy=document.getElementById('joystick'),stick=document.getElementById('stick');
+function joyMove(e){const r=joy.getBoundingClientRect(),p=e.touches?e.touches[0]:e;let dx=p.clientX-(r.left+r.width/2),dy=p.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy)||1,s=Math.min(24,d/1.7);dx=dx/d*s;dy=dy/d*s;stick.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;stickX=dx/24;if(!playing)setX(x+dx/24)}
+joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(joy.hasPointerCapture(e.pointerId))joyMove(e)});joy.addEventListener('pointerup',()=>{stick.style.transform='translate(-50%,-50%)';stickX=0});
+
+async function drop(){if(playing)return;if(credits<=0){showMessage('NO CREDITS!');return}credits--;updateHUD();playing=true;const btn=document.getElementById('dropBtn');btn.disabled=true;claw.className='open';
+  await wait(350);claw.style.top='22px';claw.style.transition='top 1.25s ease-in';await wait(20);claw.style.top='270px';await wait(1300);
+  claw.className='closed';await wait(250);
+  let nearest=null,best=999;for(const toy of toyCars){if(toy.style.display==='none')continue;const tx=parseFloat(toy.dataset.x);const dx=Math.abs(tx-x);if(dx<best){best=dx;nearest=toy}}
+  if(nearest&&best<10){holding=nearest;nearest.style.zIndex=15;nearest.style.transition='left .25s, top .7s, transform .25s';nearest.style.left=(x)+'%';nearest.style.top='198px';await wait(300);showMessage('Got it!');}
+  claw.style.top='22px';await wait(1200);
+  if(holding){caught++;updateHUD();const emoji={pikachu:'⚡',eevee:'✦',meow:'♣',bulb:'❀'}[holding.dataset.type];holding.style.left=(x)+'%';holding.style.top='15px';await wait(350);holding.style.display='none';const prize=document.getElementById('prize'),pe=document.getElementById('prizeEmoji');pe.textContent=emoji;prize.style.display='flex';prize.animate([{transform:'translateX(-50%) scale(.2) rotate(-20deg)'},{transform:'translateX(-50%) scale(1) rotate(5deg)'},{transform:'translateX(-50%) scale(1)'}],{duration:700,easing:'ease-out'});showMessage('NEW DOLL ADDED!');await wait(1000);prize.style.display='none';holding=null}else showMessage('So close!');
+  claw.className='open';claw.style.transition='filter .15s';await wait(500);playing=false;btn.disabled=false;
+}
+const wait=t=>new Promise(r=>setTimeout(r,t));document.getElementById('dropBtn').addEventListener('click',drop);
+updateHUD();
+</script>
+</body>
+</html>
